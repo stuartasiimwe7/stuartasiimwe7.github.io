@@ -11,13 +11,6 @@ It deploys `portfolio-production` and checks the public homepage, contact
 form, and sitemap. The GitHub `domain-publishing` environment supplies the
 Cloudflare API token. The Turnstile secret is stored on the production Worker.
 
-The separate [preview](https://portfolio-preview.stuartasiimwe7.workers.dev/)
-uses the `preview/cloudflare-workers` branch. Deploy it manually with Wrangler
-from that branch using `wrangler deploy --keep-vars`. Its Turnstile secret is
-stored on the preview Worker, and its static assets send a `noindex` header.
-Before releasing preview changes, apply the relevant edits to `main`
-using the production hostname and Turnstile site key.
-
 ## Roll back
 
 For a code regression, revert the relevant commit on `main` and push.
