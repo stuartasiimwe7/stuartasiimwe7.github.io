@@ -17,10 +17,4 @@ For a code regression, revert the relevant commit on `main` and push.
 For an immediate rollback, deploy a known good version of `portfolio-production`
 in Cloudflare and follow up with the corresponding Git revert.
 
-The custom domain still has a proxied GitHub Pages DNS origin. In an outage,
-disabling the `www.stuartasiimwe.com/*` Worker route exposes the retained
-`stuartasiimwe7/stuartasiimwe.com` GitHub Pages build. Treat this as a static
-fallback. Its contact form can depend on the Worker. Verify the homepage
-and contact options before relying on it.
-
-**Publish Portfolio** on `deploy/portfolio` is a separate GitHub Pages workflow.
+The former portfolio is published separately at [stuartasiimwe7.github.io](https://stuartasiimwe7.github.io/). Edit `portfolio/` on `deploy/portfolio` and push to run **Publish Portfolio** on GitHub Pages.
