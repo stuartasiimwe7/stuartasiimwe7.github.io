@@ -4,6 +4,10 @@
   "compatibility_date": "2026-09-25",
   "workers_dev": false,
   "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "logs": { "invocation_logs": false }
+  },
   "assets": {
     "directory": "./domain",
     "binding": "ASSETS",
