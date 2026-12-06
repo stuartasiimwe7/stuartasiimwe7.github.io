@@ -43,6 +43,7 @@
       src="https://static.cloudflareinsights.com/beacon.min.js"
       data-cf-beacon='{"token":"19f34e28be684d7897612ff483a0f84c"}'
     ></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -101,7 +102,7 @@
       <section class="contact-layout shell" aria-label="Contact form">
         <form
           class="contact-form"
-          action="https://formspree.io/f/xldlgwlz"
+          action="/api/contact"
           method="POST"
         >
           <div class="form-row">
@@ -139,11 +140,7 @@
               required
             ></textarea>
           </div>
-          <input
-            type="hidden"
-            name="_redirect"
-            value="https://www.stuartasiimwe.com/thank-you.html"
-          />
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGikuWz8Z9QbP2K6" data-action="contact" data-theme="auto"></div>
           <button class="button primary form-submit" type="submit">
             Send message
             <span aria-hidden="true">→</span>
@@ -156,8 +153,8 @@
             The form sends to the same inbox. You can also email me if you want
             to attach documents or provide more context.
           </p>
-          <a class="read-link" href="mailto:stuartasiimwe7@naver.com">
-            stuartasiimwe7@naver.com
+          <a class="read-link" href="mailto:dev@stuartasiimwe.com">
+            dev@stuartasiimwe.com
             <span aria-hidden="true">↗</span>
           </a>
         </aside>

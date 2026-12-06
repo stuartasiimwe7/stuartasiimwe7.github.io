@@ -1,0 +1,50 @@
+name: Publish Workers
+
+on:
+  push:
+    branches: [deploy/domain]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: domain-publishing
+      url: https://www.stuartasiimwe.com/
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Deploy production Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Set CLOUDFLARE_API_TOKEN in the domain-publishing environment."
+            exit 1
+          fi
+          npx --yes wrangler@4.135.0 deploy --keep-vars
+      - name: Check live site
+        run: |
+          set -euo pipefail
+          base=https://www.stuartasiimwe.com
+          stamp="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          curl --retry 4 --retry-all-errors -fsS "$base/contact.html?deploy=$stamp" -o /tmp/contact.html
+          grep -Fq 'action="/api/contact"' /tmp/contact.html
+          grep -Fq 'mailto:dev@stuartasiimwe.com' /tmp/contact.html
+          curl -fsS "$base/sitemap.xml?deploy=$stamp" -o /tmp/sitemap.xml
+          python3 -c 'import xml.etree.ElementTree as E; E.parse("/tmp/sitemap.xml")'
+          curl -fsSI "$base/?deploy=$stamp" -o /tmp/site-headers
+          if grep -qi '^x-robots-tag:.*noindex' /tmp/site-headers; then exit 1; fi
