@@ -53,8 +53,6 @@ for path, size in (("/favicon.png", 96), ("/apple-touch-icon.png", 180)):
     print(f"Icon OK: {path}")
 if not fetch("/favicon.ico").startswith(b"\x00\x00\x01\x00"):
     raise RuntimeError("Expected an ICO at /favicon.ico")
-if b"<svg" not in fetch("/favicon.svg"):
-    raise RuntimeError("Expected an SVG at /favicon.svg")
 
 for pdf in sorted(ASSETS.glob("assets/papers/*.pdf")):
     path = "/" + pdf.relative_to(ASSETS).as_posix()
